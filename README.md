@@ -1,9 +1,9 @@
-<<<<<<< HEAD
 # PromptLang
+PromptLang is an AI-powered desktop application built in Java that generates code from natural language prompts using large language models. The project explores how modern AI systems can be integrated into traditional software applications to create lightweight developer tools and workflow assistants.
 
-PromptLang is a prototype desktop application that uses AI to generate code from natural language prompts.
-It is not complete yet however I am working on it daily!
-The goal of the project is to explore how large language models can be integrated into traditional software applications to create a lightweight programming assistant capable of generating clean, copy-pasteable code.
+The application combines a Java Swing frontend, PostgreSQL database persistence, secure authentication, and OpenAI API integration into a single end-to-end system.
+
+PromptLang is currently an active prototype under continuous development.
 
 ---
 
@@ -11,30 +11,36 @@ The goal of the project is to explore how large language models can be integrate
 
 PromptLang allows users to:
 
-- Enter natural language programming requests
-- Generate code using an AI model
-- Display generated code inside a desktop GUI
+- Create accounts and securely log in
+- Generate code from natural language prompts
+- Receive beginner-friendly AI explanations
+- Persist generated chats and responses to a PostgreSQL database
 - Experiment with prompt engineering and structured AI outputs
-- Explore how LLM APIs integrate into real-world Java applications
+- Explore real-world integration between LLM APIs and Java applications
 
-The project is currently built using Java Swing for the frontend and Maven for dependency management.
+The project focuses not only on AI generation, but also on software architecture, persistence, authentication, and backend integration.
 
 ---
 
 # Features
 
 - AI-powered code generation
-- Java Swing graphical user interface
-- Login panel prototype
-- Structured AI response handling
-- Maven project structure
-- Resource/image loading
-- Modular Java classes
+- Beginner-friendly code explanations
 - OpenAI API integration
+- Java Swing graphical user interface
+- PostgreSQL database persistence
+- User authentication system
+- BCrypt password hashing
+- Secure environment variable configuration
+- Modular Java architecture
+- Persistent chat storage
+- Maven dependency management
+- Custom UI panels and navigation
 
 ---
 
 # Tech Stack
+
 ## Languages
 
 - Java
@@ -44,8 +50,25 @@ The project is currently built using Java Swing for the frontend and Maven for d
 
 - Java Swing
 - Maven
+- PostgreSQL
+- JDBC
 - OpenAI Java SDK
-- SQLite
+- BCrypt
+
+---
+
+# Architecture
+
+The application is structured into separate components responsible for:
+
+- UI rendering and interaction
+- AI communication
+- Authentication and password security
+- Database persistence
+- Response modeling
+- Application state management
+
+This separation improves maintainability and mirrors real-world application design patterns.
 
 ---
 
@@ -61,15 +84,18 @@ PromptLang/
 │       │       ├── Main.java
 │       │       ├── LLMService.java
 │       │       ├── LoginPanel.java
+│       │       ├── SignUpPanel.java
 │       │       ├── PromptLangPanel.java
 │       │       ├── DatabaseManager.java
 │       │       ├── PasswordHelper.java
+│       │       ├── Credentials.java
 │       │       └── GeneratedCodeResponse.java
 │       │
 │       └── resources/
 │           └── purpleishBackground.png
 │
 ├── pom.xml
+├── .gitignore
 └── README.md
 =======
 # PromptLangWebsiteApplication
