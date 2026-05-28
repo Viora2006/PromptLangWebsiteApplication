@@ -2,6 +2,7 @@ package app;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class DatabaseManager {                   // port 5432, might change in future
@@ -32,5 +33,27 @@ public class DatabaseManager {                   // port 5432, might change in f
         
 
     }
+    public static int getUser_Id(String username){
+        String sql = "SELECT id FROM users WHERE username = ?";
+        try (Connection connection = DatabaseManager.getConnection();
+            PreparedStatement stmt = connection.prepareStatement(sql) ) {
+            stmt.setString(1, username);
+            ResultSet rs = stmt.executeQuery();
+            
+
+            if (rs.next()){ //postgres sql begins on row 0 so we move cursor
+            return rs.getInt("id");
+            }
+            rs.close();
+        
+        }
+
+        catch (SQLException e){
+            e.printStackTrace();
+        }
+        return -1;
+    }
+
+
     
 }

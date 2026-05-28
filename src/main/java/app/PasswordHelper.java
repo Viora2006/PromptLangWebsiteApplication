@@ -33,6 +33,7 @@ public Credentials verifyUser(String username, String password) {
                     credentials.setLoginValidTrue();
                 }
             }
+           
         }
 
     } catch (SQLException e) {
@@ -51,9 +52,10 @@ public boolean checkForDuplicatedUsername(String username){
     ) {
         stmt.setString(1, username); //first ? placeholder
 
-        ResultSet rs = stmt.executeQuery();
+     try( ResultSet rs = stmt.executeQuery()){
 
         return rs.next(); //if exists = true
+     }
 
     } catch (SQLException e) {
         e.printStackTrace();
@@ -89,6 +91,8 @@ public boolean createAccount(String username, String password) {
         return false;
     }
 }
+
+
 
 
  public static String hashPassword(String password) {

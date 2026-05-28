@@ -47,7 +47,7 @@ public SignUpPanel(JFrame frame){
     String passwordEntered = password.getText();
     if (!passwordHelper.checkForDuplicatedUsername(usernameEntered)){
         passwordHelper.createAccount(usernameEntered, passwordEntered);
-        frame.setContentPane(new PromptLangPanel());
+        frame.setContentPane(new PromptLangPanel(DatabaseManager.getUser_Id(usernameEntered))); // make return id via credential object
         frame.revalidate();
         frame.repaint();
 

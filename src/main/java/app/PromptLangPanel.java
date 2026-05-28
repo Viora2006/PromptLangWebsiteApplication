@@ -25,11 +25,12 @@ public class PromptLangPanel extends JPanel{
     JButton generateButton;
     JTextArea codeOutput;
     BufferedImage backgroundImage;
+    int user_id;
     
 
 
-    public PromptLangPanel(){
-
+    public PromptLangPanel(int user_id){
+        this.user_id = user_id;
     try {
             // loads image from resources folder
             backgroundImage = ImageIO.read(
@@ -39,20 +40,9 @@ public class PromptLangPanel extends JPanel{
         catch (IOException e) {
             e.printStackTrace();
         }
-        Connection connection = null;
-         try {
-        connection = DatabaseManager.getConnection();
-        Statement stmt = connection.createStatement(); 
-        
-            
-        
-         }
+       
 
-    catch (SQLException e){
-        e.printStackTrace();
-    }
-
-        
+    
        
         this.setBackground(Color.DARK_GRAY);
         setLayout(null); // manually setting bounds 
@@ -86,9 +76,13 @@ public class PromptLangPanel extends JPanel{
 
         generateButton.addActionListener(e-> {
          String userPrompt = promptInput.getText();
-
          GeneratedCodeResponse response = llm.generateCode(userPrompt);
-            
+             try (Connection connection = DatabaseManager.getConnection()){
+         DatabaseManager.insertData(user_id, promptInput.getText(), response.code, response.explanationInEnglishTermsAsForNewProgrammers, connection);
+             }
+             catch (SQLException e2){
+                e2.printStackTrace();
+             }
             
             codeOutput.setText(
                 "CODE:\n\n" +

@@ -60,7 +60,7 @@ public class LoginPanel extends JPanel {
             String password = passwordInput.getText();
             Credentials credentials =  passwordHelper.verifyUser(username, password);
             if (credentials.getLoginValid()){
-                frame.setContentPane(new PromptLangPanel());
+                frame.setContentPane(new PromptLangPanel(credentials.getUser_id()));
                 frame.revalidate();
                 frame.repaint();
 
