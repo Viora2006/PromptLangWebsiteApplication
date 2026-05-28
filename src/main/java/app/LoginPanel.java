@@ -4,12 +4,10 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 import javax.print.attribute.standard.PageRanges;
-import javax.swing.JButton;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
+
 import java.awt.image.BufferedImage;
-import javax.swing.JFrame;
+
+import javax.swing.*;
 
 
 public class LoginPanel extends JPanel {
@@ -19,7 +17,11 @@ public class LoginPanel extends JPanel {
    JButton signUp;
    boolean loginSuccessful;
    BufferedImage backgroundImage;
+   BufferedImage logo;
    JFrame frame;
+   JLabel usernameLabel;
+   JLabel passwordLabel;
+   
 
    public LoginPanel(JFrame frame){
     setLayout(null);
@@ -27,7 +29,15 @@ public class LoginPanel extends JPanel {
             // loads image from resources folder
             backgroundImage = ImageIO.read(
                 getClass().getResource("/purpleishBackground.png")
+            
             );
+            logo = ImageIO.read(
+                getClass().getResource("/LogoPromptLang.png")
+            
+            );
+            
+
+
         } 
         catch (IOException e) {
             e.printStackTrace();
@@ -38,19 +48,30 @@ public class LoginPanel extends JPanel {
         this.passwordInput = new JTextArea();
         this.login = new JButton("Login");
         this.signUp = new JButton("Sign up");
+        usernameLabel = new JLabel("Username");
+        passwordLabel = new JLabel("Password");
+        usernameLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        usernameLabel.setForeground(Color.WHITE);
+        passwordLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        passwordLabel.setForeground(Color.WHITE);
+
+        usernameLabel.setBounds(910, 350, 120, 80 );
+        passwordLabel.setBounds(910, 450, 120, 80);
 
         JScrollPane JScrollAcc = new JScrollPane(accountInput);
         JScrollPane JScrollPass = new JScrollPane(passwordInput);
         JScrollAcc.setBounds(900, 400, 100, 50);
         JScrollPass.setBounds(900, 500, 100, 50);
         
-        login.setBounds(900, 600, 120, 40);
-        signUp.setBounds(900, 700, 120,40  );
+        login.setBounds(900, 600, 100, 40);
+        signUp.setBounds(900, 700, 100,40  );
 
         this.add(JScrollAcc);
         this.add(JScrollPass);
         this.add(login);
         this.add(signUp);
+        this.add(usernameLabel);
+        this.add(passwordLabel);
         PasswordHelper passwordHelper = new PasswordHelper();
 
     
@@ -60,7 +81,7 @@ public class LoginPanel extends JPanel {
             String password = passwordInput.getText();
             Credentials credentials =  passwordHelper.verifyUser(username, password);
             if (credentials.getLoginValid()){
-                frame.setContentPane(new PromptLangPanel(credentials.getUser_id()));
+                frame.setContentPane(new PromptLangPanel(credentials.getUser_id(), frame));
                 frame.revalidate();
                 frame.repaint();
 
@@ -89,6 +110,7 @@ public class LoginPanel extends JPanel {
 
         // draw image stretched to panel size
         g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), null);
+        g.drawImage(logo,600, -60, 700, 500, null);
     }
 
 

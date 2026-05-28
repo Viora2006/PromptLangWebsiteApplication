@@ -25,11 +25,12 @@ public class PromptLangPanel extends JPanel{
     JButton generateButton;
     JTextArea codeOutput;
     BufferedImage backgroundImage;
+    JButton signout;
     int user_id;
     
 
 
-    public PromptLangPanel(int user_id){
+    public PromptLangPanel(int user_id, JFrame frame){
         this.user_id = user_id;
     try {
             // loads image from resources folder
@@ -49,6 +50,7 @@ public class PromptLangPanel extends JPanel{
         promptInput = new JTextArea();
         generateButton = new JButton("Generate");
         codeOutput = new JTextArea();
+        signout = new JButton("Logout");
         codeOutput.setFont(new Font("Consolas", Font.PLAIN, 16));
         promptInput.setFont(new Font("Consolas", Font.PLAIN, 16));
         codeOutput.setForeground(Color.BLUE);
@@ -66,9 +68,11 @@ public class PromptLangPanel extends JPanel{
         this.add(scrollPane);
         this.add(scrollPanePromptInput);
         this.add(generateButton); // to diplay it
+        this.add(signout);
         
 
         generateButton.setBounds(350, 300, 120, 40);
+        signout.setBounds(1700, 20, 200, 60);
 
         scrollPane.setBounds(100, 400, 800, 400);
 
@@ -90,6 +94,12 @@ public class PromptLangPanel extends JPanel{
                 "\n\nEXPLANATION:\n\n" +
                 response.explanationInEnglishTermsAsForNewProgrammers
             );
+        });
+
+        signout.addActionListener(e-> {
+            frame.setContentPane(new LoginPanel(frame));
+            frame.revalidate();
+            frame.repaint(); 
         });
 
 

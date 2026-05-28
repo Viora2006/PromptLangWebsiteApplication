@@ -1,10 +1,10 @@
-app\PasswordHelper.class
 app\DatabaseManager.class
 app\SignUpPanel.class
 app\TestDatabase.class
-app\Credentials.class
-app\GeneratedCodeResponse.class
 app\PromptLangPanel.class
 app\LLMService.class
 app\Main.class
 app\LoginPanel.class
+app\PasswordHelper.class
+app\Credentials.class
+app\GeneratedCodeResponse.class

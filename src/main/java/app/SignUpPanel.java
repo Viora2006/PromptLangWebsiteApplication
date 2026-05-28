@@ -9,6 +9,9 @@ import javax.swing.*;
 import java.awt.image.BufferedImage;
 public class SignUpPanel extends JPanel {
 BufferedImage backgroundImage;
+BufferedImage logo;
+JLabel enterAccountName;
+JLabel enterPassword;
 JTextArea accountName;
 JTextArea password;
 JButton confirm;
@@ -20,6 +23,10 @@ public SignUpPanel(JFrame frame){
             backgroundImage = ImageIO.read(
                 getClass().getResource("/purpleishBackground.png")
             );
+            logo = ImageIO.read(
+                getClass().getResource("/LogoPromptLang.png")
+            
+            );
         } 
         catch (IOException e) {
             e.printStackTrace();
@@ -30,24 +37,35 @@ public SignUpPanel(JFrame frame){
     accountName = new JTextArea();
     password = new JTextArea();
     confirm = new JButton("Confirm");
+    enterAccountName = new JLabel("Username");
+    enterPassword = new JLabel("Password");
+    enterAccountName.setForeground(Color.WHITE);
+    enterAccountName.setFont(new Font("Arial", Font.BOLD, 16));
+    enterPassword.setForeground(Color.WHITE);
+    enterPassword.setFont(new Font("Arial", Font.BOLD, 16));
+    enterAccountName.setBounds(910, 350, 120, 80);
+    enterPassword.setBounds(910, 450, 120, 80 );
+
 
 
     JScrollPane accountScroll = new JScrollPane(accountName);
     JScrollPane passwordScroll = new JScrollPane(password);
     accountScroll.setBounds(900, 400, 100, 50);
     passwordScroll.setBounds(900, 500, 100, 50);
-    confirm.setBounds(900, 600, 120, 40);
+    confirm.setBounds(900, 700, 120, 40);
 
     this.add(accountScroll);
     this.add(passwordScroll);
     this.add(confirm);
+    this.add(enterAccountName);
+    this.add(enterPassword);
 
     confirm.addActionListener(e->{
     String usernameEntered = accountName.getText();
     String passwordEntered = password.getText();
     if (!passwordHelper.checkForDuplicatedUsername(usernameEntered)){
         passwordHelper.createAccount(usernameEntered, passwordEntered);
-        frame.setContentPane(new PromptLangPanel(DatabaseManager.getUser_Id(usernameEntered))); // make return id via credential object
+        frame.setContentPane(new PromptLangPanel(DatabaseManager.getUser_Id(usernameEntered), frame)); // make return id via credential object
         frame.revalidate();
         frame.repaint();
 
@@ -56,7 +74,7 @@ public SignUpPanel(JFrame frame){
         JLabel accountExists = new JLabel("Username is taken");
         accountExists.setForeground(Color.WHITE);
         accountExists.setFont(new Font("Arial", Font.BOLD, 16));
-        accountExists.setBounds(900, 700, 250, 40);
+        accountExists.setBounds(890, 620, 250, 40);
         this.add(accountExists);
         this.revalidate(); //this is referring to the panel, not frame, either works though
         this.repaint();
@@ -87,5 +105,6 @@ public SignUpPanel(JFrame frame){
 
         // draw image stretched to panel size
         g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), null);
+        g.drawImage(logo,600, -60, 700, 500, null);
     }
 }
