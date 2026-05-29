@@ -15,6 +15,7 @@ JLabel enterPassword;
 JTextArea accountName;
 JTextArea password;
 JButton confirm;
+JButton login;
 
 
 public SignUpPanel(JFrame frame){
@@ -34,6 +35,9 @@ public SignUpPanel(JFrame frame){
     
     setLayout(null); 
     PasswordHelper passwordHelper = new PasswordHelper();
+    login  = new JButton("Sign in");
+    login.setForeground(Color.WHITE);
+    login.setFont(new Font("Arial", Font.BOLD, 16));
     accountName = new JTextArea();
     password = new JTextArea();
     confirm = new JButton("Confirm");
@@ -53,12 +57,14 @@ public SignUpPanel(JFrame frame){
     accountScroll.setBounds(900, 400, 100, 50);
     passwordScroll.setBounds(900, 500, 100, 50);
     confirm.setBounds(900, 700, 120, 40);
+    login.setBounds(1700, 20, 200, 60);
 
     this.add(accountScroll);
     this.add(passwordScroll);
     this.add(confirm);
     this.add(enterAccountName);
     this.add(enterPassword);
+    this.add(login);
 
     confirm.addActionListener(e->{
     String usernameEntered = accountName.getText();
@@ -83,6 +89,12 @@ public SignUpPanel(JFrame frame){
     
     
     // continue to check if exists within database otherwise make!
+    });
+
+    login.addActionListener(e->{
+        frame.setContentPane(new LoginPanel(frame));
+        frame.revalidate();
+        frame.repaint();
     });
     
    
